@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian 37 automatic watch</title>
+<meta name="claude:search" content="Concept demo of a watch brand website for a fictional maker, Meridian. A 3D steel wristwatch with live moving hands turns as you scroll through its story, and you can switch between three dial colors before adding it to your bag. Luxury watch e-commerce, scroll-driven product page, Three.js website.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1112;--ink:#eef0ee;--mut:#9ea5a3;--line:rgba(238,240,238,.14);--acc:#c8a35a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;transition:background-color .9s}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-weight:800;font-stretch:78%;margin:0;line-height:.98;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 32px;z-index:10}
+.brand{font-weight:800;font-stretch:75%;font-size:24px;letter-spacing:.12em}
+.top nav{display:flex;gap:28px;font-size:14px;color:var(--mut)}
+.top a{color:inherit;text-decoration:none}.top a:hover{color:var(--ink)}
+.bag{font-size:14px;border:1px solid var(--line);padding:8px 14px;border-radius:999px;min-height:40px}
+main{position:relative;z-index:2}
+.sec{min-height:100svh;display:grid;align-items:center;padding:120px 32px}
+.half{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.txt{max-width:470px}.right .txt{grid-column:2}
+.k{font-size:14px;color:var(--acc);margin:0 0 16px}
+.hero h1{font-size:clamp(64px,10vw,150px)}
+.hero p{font-size:19px;color:var(--mut);max-width:390px;margin:22px 0 0}
+.big{font-size:clamp(90px,14vw,210px);font-weight:800;font-stretch:75%;line-height:.85;display:block;color:var(--ink)}
+.big small{font-size:.32em;color:var(--mut);margin-left:6px}
+.sec h2{font-size:clamp(40px,5.4vw,74px);margin-top:10px}
+.sec p{color:#cfd4d2;margin:18px 0 0}
+.demo{font-size:12px;color:var(--mut);margin-top:22px}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:13px;color:var(--mut)}
+@media (max-width:820px){.top{padding:16px 18px}.top nav{display:none}.half{grid-template-columns:1fr}.right .txt{grid-column:1}.sec{align-items:end;padding:90px 20px 64px}.txt{background:linear-gradient(0deg,#000a 60%,#0000);padding-top:40px}}
+</style>
+<canvas id="c" aria-hidden="true"></canvas>
+<header class="top"><div class="brand">MERIDIAN</div><nav><a href="#size">Case</a><a href="#crystal">Crystal</a><a href="#power">Movement</a><a href="#shop">Dials</a></nav><button class="bag" id="bagBtn">Bag · <span id="bagN">0</span></button></header>
+<main>
+ <section class="sec hero"><div class="half"><div class="txt"><p class="k">Meridian 37 · Automatic</p><h1>Time,<br>kept<br>quietly.</h1><p>A steel everyday watch with nothing extra on the dial. The hands on this page are running in real time.</p><p class="demo">Concept demo · fictional watchmaker</p></div></div><span class="cue">Scroll to turn the watch</span></section>
+ <section class="sec right" id="size"><div class="half"><div class="txt"><span class="big">37<small>mm</small></span><h2>Made to slip under a cuff.</h2><p>10.4 mm thin, with short curved lugs that sit flat on small and large wrists alike.</p></div></div></section>
+ <section class="sec" id="crystal"><div class="half"><div class="txt"><span class="big">2×<small>sapphire</small></span><h2>Clear from both sides.</h2><p>A domed crystal on the front, an exhibition window on the back, both anti-reflective so the dial reads in any light.</p></div></div></section>
+ <section class="sec right" id="power"><div class="half"><div class="txt"><span class="big">72<small>hours</small></span><h2>Off on Friday, on time on Monday.</h2><p>A three-day power reserve means a whole weekend in a drawer does not stop the watch.</p></div></div></section>
+</main>
+
+<style>
+.solid{position:relative;z-index:3;background:var(--bg)}
+.shop{padding:110px 32px;border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.shopg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dial{aspect-ratio:1;border-radius:50%;border:8px solid #c9cdcf;box-shadow:inset 0 0 0 3px #8d9396,0 20px 40px -18px #000;position:relative;transition:transform .3s}
+.dial::before,.dial::after{content:"";position:absolute;left:50%;bottom:50%;width:4px;border-radius:2px;background:#e9ece9;transform-origin:50% 100%}
+.dial::before{height:30%;transform:translateX(-50%) rotate(-50deg)}.dial::after{height:42%;transform:translateX(-50%) rotate(60deg)}
+.dpick{display:grid;gap:12px;text-align:center}
+.dpick button{display:grid;gap:10px;padding:10px;border-radius:16px;border:1px solid transparent}
+.dpick button[aria-pressed=true]{border-color:var(--acc)}
+.dpick button:hover .dial{transform:translateY(-4px)}
+.dpick span{font-size:14px;color:var(--mut)}
+.shop h2{font-size:clamp(44px,5.6vw,76px)}
+.price{font-size:40px;font-weight:800;font-stretch:78%;margin:18px 0}
+.add{min-height:56px;width:100%;max-width:420px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;border-radius:999px}
+.added{min-height:22px;color:var(--acc);font-size:14px;margin:10px 0 0}
+.specs{padding:100px 32px;border-top:1px solid var(--line)}
+.specs h2{font-size:clamp(40px,5vw,64px);margin-bottom:30px}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sp div{padding:22px;border-radius:16px;background:#ffffff08;border:1px solid var(--line)}
+.sp b{display:block;font-size:30px;font-weight:800;font-stretch:78%}
+.sp span{color:var(--mut);font-size:14px}
+@media (max-width:820px){.shopg{grid-template-columns:1fr}.sp{grid-template-columns:1fr 1fr}}
+footer{padding:44px 32px 60px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px}footer b{color:var(--ink)}
+</style>
+<div class="solid">
+ <section class="shop" id="shop"><div class="wrap shopg">
+  <div class="dials dpick" id="pick"></div>
+  <div><p class="k">Meridian 37 · steel on leather</p><h2 id="dName">Graphite</h2><p style="color:var(--mut)" id="dDesc"></p><div class="price" id="price">$2,450</div><button class="add" id="add">Add to bag</button><p class="added" id="added" aria-live="polite"></p></div>
+ </div></section>
+ <section class="specs"><div class="wrap"><h2>Specifications</h2><div class="sp"><div><b>37 × 10.4 mm</b><span>Case size</span></div><div><b>100 m</b><span>Water resistance</span></div><div><b>28,800 vph</b><span>Beat rate</span></div><div><b>72 h</b><span>Power reserve</span></div></div></div></section>
+ <footer><div class="wrap"><span><b>MERIDIAN</b> is a fictional watchmaker · prices are sample data</span><span>Concept demo by <a href="https://perigee-one.vercel.app" style="color:inherit"><b>Perigee Studio</b></a> · <a href="https://perigee-one.vercel.app" style="color:inherit">more work</a> · theoperigee@gmail.com</span></div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=matchMedia('(max-width:820px), (pointer:coarse)').matches;
+const DIALS=[
+ {name:'Graphite',dial:'#24282b',sub:'#33393c',ink:'#e9ece9',strap:'#2a1d16',bg:'#0f1112',price:2450,desc:'Matte charcoal with a fine sunray. The all-rounder.'},
+ {name:'Glacier',dial:'#bcd3dd',sub:'#a9c3ce',ink:'#1d2a31',strap:'#3b2a20',bg:'#0f1416',price:2550,desc:'Pale ice blue that shifts to silver in daylight.'},
+ {name:'Forest',dial:'#1f3b2e',sub:'#294a3a',ink:'#e8efe6',strap:'#5a3a22',bg:'#0e1311',price:2550,desc:'Deep green lacquer on a tan leather strap.'}
+];
+let cur=0,bag=0;
+$('#pick').innerHTML=DIALS.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><div class="dial" style="background:radial-gradient(circle at 40% 35%,${d.sub},${d.dial})"></div><span>${d.name}</span></button>`).join('');
+function ui(){const d=DIALS[cur];$('#dName').textContent=d.name;$('#dDesc').textContent=d.desc;$('#price').textContent='$'+d.price.toLocaleString('en-US');document.body.style.backgroundColor=d.bg;$('#pick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===cur)))}
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;ui();if(window.__dial)window.__dial(cur)};
+$('#add').onclick=()=>{bag++;$('#bagN').textContent=bag;$('#added').textContent=`Meridian 37 ${DIALS[cur].name} added. Demo only, no checkout.`};
+$('#bagBtn').onclick=()=>$('#shop').scrollIntoView();
+ui();
+if(window.THREE)init();
+function init(){
+const T=THREE;const canvas=$('#c');
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.outputEncoding=T.sRGBEncoding;
+const scene=new T.Scene();const camera=new T.PerspectiveCamera(30,1,.1,100);camera.position.set(0,0,13);
+const lin=h=>new T.Color(h).convertSRGBToLinear();
+const pmrem=new T.PMREMGenerator(renderer);const es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:'#1c1f22',side:T.BackSide})));
+[[0,9,2,16,1,10,4],[-10,1,5,1,12,8,6],[10,3,-3,1,10,10,3],[0,-7,8,14,1,4,1.5],[3,2,12,6,4,1,2.5]].forEach(([x,y,z,w,h,d,i])=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(i,i,i)}));b.position.set(x,y,z);es.add(b)});
+scene.environment=pmrem.fromScene(es,.02).texture;
+const steel=new T.MeshStandardMaterial({color:lin('#c9cdd0'),metalness:1,roughness:.28});
+const polish=new T.MeshStandardMaterial({color:lin('#e2e5e7'),metalness:1,roughness:.08});
+const W=new T.Group();scene.add(W);const body=new T.Group();body.rotation.x=Math.PI/2;W.add(body);
+body.add(new T.Mesh(new T.CylinderGeometry(1.85,1.8,.62,128),steel));
+const bez=new T.Mesh(new T.TorusGeometry(1.72,.13,24,128),polish);bez.rotation.x=Math.PI/2;bez.position.y=.33;body.add(bez);
+const back=new T.Mesh(new T.CylinderGeometry(1.6,1.6,.12,96),polish);back.position.y=-.36;body.add(back);
+const crown=new T.Mesh(new T.CylinderGeometry(.24,.24,.32,24),polish);crown.rotation.z=Math.PI/2;crown.position.set(1.98,0,0);body.add(crown);
+for(const sx of[-1,1])for(const sz of[-1,1]){const l=new T.Mesh(new T.BoxGeometry(.32,.42,.9),steel);l.position.set(sx*.95,-.02,sz*1.95);l.rotation.x=sz*.18;body.add(l)}
+/* dial */
+const dc=document.createElement('canvas');dc.width=dc.height=1024;const dialTex=new T.CanvasTexture(dc);dialTex.encoding=T.sRGBEncoding;dialTex.anisotropy=8;
+function drawDial(i){const d=DIALS[i],g=dc.getContext('2d'),c=512;const gr=g.createRadialGradient(c*.85,c*.7,20,c,c,c);gr.addColorStop(0,d.sub);gr.addColorStop(1,d.dial);g.fillStyle=gr;g.fillRect(0,0,1024,1024);
+ g.save();g.translate(c,c);g.globalAlpha=.06;for(let a=0;a<360;a+=1.5){g.rotate(1.5*Math.PI/180);g.fillStyle=a%3?'#fff':'#000';g.fillRect(0,-1,c,2)}g.restore();g.globalAlpha=1;
+ g.save();g.translate(c,c);for(let k=0;k<60;k++){g.save();g.rotate(k*Math.PI/30);g.fillStyle=d.ink;if(k%5===0){if(k===0){g.fillRect(-14,-470,12,92);g.fillRect(2,-470,12,92)}else g.fillRect(-8,-470,16,84)}else{g.globalAlpha=.6;g.fillRect(-2,-470,4,22);g.globalAlpha=1}g.restore()}g.restore();
+ g.fillStyle=d.ink;g.textAlign='center';g.font='800 56px Archivo,sans-serif';g.fillText('MERIDIAN',c,c-160);g.font='500 28px Archivo,sans-serif';g.globalAlpha=.75;g.fillText('AUTOMATIC · 72H',c,c+220);g.globalAlpha=1;
+ g.fillStyle='#f3f1ea';g.fillRect(c+300,c-30,70,60);g.fillStyle='#111';g.font='700 40px Archivo,sans-serif';g.fillText(String(new Date().getDate()),c+335,c+15);dialTex.needsUpdate=true}
+drawDial(0);if(document.fonts)document.fonts.ready.then(()=>drawDial(cur));
+const dial=new T.Mesh(new T.CircleGeometry(1.62,128),new T.MeshStandardMaterial({map:dialTex,roughness:.45,metalness:.2}));dial.rotation.x=-Math.PI/2;dial.position.y=.315;body.add(dial);
+const handM=new T.MeshStandardMaterial({color:lin('#eef0f0'),metalness:1,roughness:.15});const secM=new T.MeshStandardMaterial({color:lin('#d9573f'),roughness:.4});
+function hand(len,w,m,y){const g=new T.Group();const h=new T.Mesh(new T.BoxGeometry(w,.03,len),m);h.position.z=-len/2+.12;g.add(h);g.position.y=y;body.add(g);return g}
+const hH=hand(.95,.1,handM,.34),hM=hand(1.4,.07,handM,.36),hS=hand(1.55,.025,secM,.38);
+const pin=new T.Mesh(new T.CylinderGeometry(.07,.07,.08,24),polish);pin.position.y=.4;body.add(pin);
+const crystal=new T.Mesh(new T.SphereGeometry(4,64,16,0,Math.PI*2,0,.43),new T.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.12,roughness:0,metalness:0,clearcoat:1,envMapIntensity:1.6,depthWrite:false}));crystal.position.y=.33-4*Math.cos(.43)+.06;body.add(crystal);
+/* strap */
+const strapM=new T.MeshStandardMaterial({color:lin(DIALS[0].strap),roughness:.7,metalness:0});
+const sh=new T.Shape();sh.moveTo(-.8,-.07);sh.lineTo(.8,-.07);sh.lineTo(.8,.07);sh.lineTo(-.8,.07);sh.lineTo(-.8,-.07);
+[-1,1].forEach(s=>{const pts=[];for(let i=0;i<=24;i++){const t=i/24,a=t*Math.PI*.62;pts.push(new T.Vector3(0,-.1-(1-Math.cos(a))*2.4,s*(2.1+Math.sin(a)*2.4)))}
+ const g=new T.ExtrudeGeometry(sh,{steps:48,bevelEnabled:false,extrudePath:new T.CatmullRomCurve3(pts)});body.add(new T.Mesh(g,strapM))});
+const key=new T.DirectionalLight('#fff',1.1);key.position.set(4,6,8);scene.add(key);scene.add(new T.AmbientLight('#fff',.15));
+const glowC=document.createElement('canvas');glowC.width=glowC.height=256;{const g=glowC.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(200,163,90,.55)');gr.addColorStop(1,'rgba(200,163,90,0)');g.fillStyle=gr;g.fillRect(0,0,256,256)}
+const glow=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glowC),transparent:true,depthWrite:false}));glow.scale.set(12,12,1);glow.position.z=-4;scene.add(glow);
+window.__dial=i=>{drawDial(i);strapM.color.copy(lin(DIALS[i].strap))};
+const secs=[...document.querySelectorAll('main .sec')];let prog=0,sm=0;
+function onScroll(){const vh=innerHeight;let p=0;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<vh*.5)p=i+Math.min(1,(vh*.5-r.top)/r.height)});const shop=$('#shop').getBoundingClientRect();if(shop.top<vh*.7)p=4;prog=p}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const POSE=[{ry:-.35,rx:.15,x:3.1,s:1},{ry:-1.15,rx:.05,x:-3.1,s:1.1},{ry:Math.PI-.5,rx:.1,x:3.1,s:1},{ry:-.2,rx:.35,x:-3.1,s:1.05},{ry:-.2,rx:.2,x:0,s:.9}];
+const cur3={ry:POSE[0].ry,rx:.15,x:2.6,s:1};
+function frame(){requestAnimationFrame(frame);if(document.hidden)return;sm+=(prog-sm)*.08;const p=reduce?prog:sm;
+ const i=Math.min(3,Math.floor(p)),f=Math.min(1,p-i),A=POSE[i],B=POSE[Math.min(4,i+1)],e=f*f*(3-2*f);
+ const narrow=innerWidth<820;
+ const ry=A.ry+(B.ry-A.ry)*e,rx=A.rx+(B.rx-A.rx)*e,x=narrow?0:A.x+(B.x-A.x)*e,s=A.s+(B.s-A.s)*e;
+ W.rotation.set(rx+my*.15,ry+mx*.3,0);W.position.set(x,narrow?3.2:0,0);W.scale.setScalar(narrow?.82*s:s);glow.position.x=x;glow.position.y=W.position.y;
+ const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
+ hS.rotation.y=-sec/60*Math.PI*2;hM.rotation.y=-min/60*Math.PI*2;hH.rotation.y=-hr/12*Math.PI*2;
+ camera.position.z=narrow?22:18;renderer.render(scene,camera)}
+frame();
+}
+}
+</script>
+</body>
+</html>
