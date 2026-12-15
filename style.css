@@ -1,7 +1,8 @@
-/* Hallmark · shape: three chapters on one wrist, then the counter · genre: atmospheric · theme: custom · job: buy · idea: "scroll is the camera; every chapter has one number that moves" · vibe: "blue hour, cold steel, one warm highlight"
+/* Hallmark · shape: one film from the city to the wrist and back · genre: atmospheric · theme: custom · job: buy · idea: "scroll is the camera; every chapter has one number that moves" · vibe: "blue hour, cold steel, one warm highlight"
  * paper: oklch(15% 0.02 252) · accent: oklch(68% 0.15 245) · display: Archivo (wide) · body: IBM Plex Sans · hero: the wrist at dawn, the camera walks in to the dial as you scroll · nav: wordmark, three anchors, bag count · footer: two lines of honest small print · imagery: AI photographs and AI camera moves of the product · signature: a stopwatch that works and turns your time into speed, like the bezel
  * axes: blue-hour/wide-grotesk/hand-blue · posture: dark, cool, single accent · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S5 R3 V4 · weakest: E, every control gets hover, focus, active and disabled; R, three pinned chapters share one layout on purpose so the numbers carry the change */
+/* Hallmark · dismissed F4 · Reserve yours and Start sit on different stretches of one pinned film and are never on screen at the same time */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -17,42 +18,53 @@
 .bag { font-size: var(--text-sm); display: inline-flex; gap: var(--space-xs); }
 .bag .num { min-width: 1.6em; text-align: center; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); font-size: var(--text-xs); line-height: 1.6; }
 
-/* pinned scenes */
-.scrub-world { height: 300svh; }
-.scrub-hero { height: 320svh; }
-.scrub-outro { height: 260svh; }
-.scrub-chrono { height: 300svh; }
-.reserve { height: 240svh; }
-.stick { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--color-shade); }
-.still, .seq { position: absolute; inset: 0; width: 100%; height: 100%; }
-.still { object-fit: cover; object-position: 62% 50%; }
-.seq { opacity: 0; }
-.ready .seq { opacity: 1; }
-.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--color-veil), transparent 45%), linear-gradient(to bottom, var(--color-veil), transparent 22%); }
-.shade-left { background: linear-gradient(to right, var(--color-veil) 0%, var(--color-veil) 26%, color-mix(in oklab, var(--color-shade) 35%, transparent) 50%, transparent 66%), linear-gradient(to bottom, var(--color-veil), transparent 22%); }
+/* bar buttons (chapters) */
+.bar-link { appearance: none; background: none; border: 0; padding: 0; color: var(--color-ink); cursor: pointer; font: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.bar-link:hover { text-decoration-color: currentColor; }
+.bar-link:active { color: var(--color-accent); }
 
-/* the live clock */
-.clock { position: absolute; left: var(--gutter); top: calc(var(--bar-h) + var(--space-md)); }
+/* the film: one pinned canvas the whole story plays on */
+.film { position: relative; }
+.film-stage { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: var(--color-shade); isolation: isolate; }
+.js .film-stage { position: sticky; top: 0; }
+.film-still, .film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-still { object-fit: cover; object-position: 62% 50%; }
+.film-canvas { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
+.film.ready .film-canvas { opacity: 1; }
+.film-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 35%, transparent) 40%, transparent 60%), linear-gradient(to bottom, var(--color-veil), transparent 22%); }
+
+/* cues: copy that belongs to one stretch of the film (shown by default, faded by the script) */
+.js .cue { position: absolute; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
+.js .cue.on { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), visibility 0s; }
+.cue-clock { left: var(--gutter); top: calc(var(--bar-h) + var(--space-md)); }
 .clock-time { font-family: var(--font-display); font-weight: 500; font-size: var(--text-counter); line-height: 1; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
 .clock-tenth { color: var(--color-accent); }
 .clock-label, .meter-label { font-size: var(--text-sm); color: var(--color-muted); }
 .clock-label { margin-top: var(--space-xs); }
-
-.hero-copy { position: absolute; left: var(--gutter); bottom: clamp(48px, 10svh, 112px); display: grid; gap: var(--space-md); justify-items: start; max-width: 34rem; }
+.cue-hero { left: var(--gutter); bottom: clamp(48px, 10svh, 112px); display: grid; gap: var(--space-md); justify-items: start; max-width: 34rem; }
 .hero-head { font-size: var(--text-display); font-weight: 500; line-height: 0.98; letter-spacing: var(--tracking-display); max-width: 9ch; }
 .hero-line { font-size: var(--text-lead); color: var(--color-ink-2); }
-
-.chapter { position: absolute; left: var(--gutter); bottom: clamp(48px, 10svh, 112px); max-width: 30rem; display: grid; gap: var(--space-sm); }
-.chapter-static { top: 50%; bottom: auto; transform: translateY(-46%); }
+.cue-aside { right: var(--gutter); bottom: clamp(48px, 10svh, 112px); font-family: var(--font-display); font-size: var(--text-title); color: var(--color-ink-2); max-width: 18ch; text-align: right; }
+.cue-chapter { top: 50%; max-width: 30rem; display: grid; gap: var(--space-sm); }
+.js .cue-chapter { transform: translateY(calc(-50% + 14px)); }
+.js .cue-chapter.on { transform: translateY(-50%); }
+.cue-left { left: var(--gutter); }
 .chapter-head { font-size: var(--text-section); font-weight: 500; line-height: 1.02; letter-spacing: var(--tracking-display); }
 .chapter-line { color: var(--color-ink-2); max-width: 34ch; }
-
-/* copy that belongs to part of the scroll fades with it (only when the script is there to bring it back) */
-.js [data-from] { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
-.js [data-from].on { opacity: 1; transform: none; }
-
-.meter { position: absolute; right: var(--gutter); bottom: clamp(48px, 10svh, 112px); display: grid; justify-items: end; gap: var(--space-2xs); }
+.cue-meter { right: var(--gutter); bottom: clamp(48px, 10svh, 112px); display: grid; justify-items: end; gap: var(--space-2xs); }
 .meter-value { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); line-height: 1; }
+.cue-outro { left: 0; right: 0; top: calc(var(--bar-h) + clamp(24px, 8svh, 96px)); text-align: center; display: grid; gap: var(--space-xs); }
+.outro-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.9; letter-spacing: -0.035em; }
+.outro-line { color: var(--color-ink-2); font-size: var(--text-lead); }
+
+/* details: the cuts slide past sideways over the darkened crown */
+.cue-details { inset: 0; display: grid; align-content: center; gap: var(--space-xl); background: var(--color-veil); }
+.details-head { padding-inline: var(--gutter); font-size: var(--text-section); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.02; }
+.rail { display: flex; gap: var(--gap-columns); padding-inline: var(--gutter); will-change: transform; align-items: start; }
+.cut { margin: 0; flex: 0 0 min(56vw, 820px); display: grid; gap: var(--space-sm); }
+.cut img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); }
+.cut figcaption { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 44ch; }
+.cut figcaption b { font-weight: 500; color: var(--color-ink); margin-right: var(--space-xs); }
 
 /* buttons */
 .btn { appearance: none; border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; font-size: var(--text-md); padding: var(--space-sm) var(--space-lg); cursor: pointer; text-decoration: none; display: inline-block; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
@@ -77,22 +89,6 @@
 .reserve-track span { display: block; height: 100%; background: var(--color-accent); transform-origin: left center; transform: scaleX(1); }
 .reserve-day { color: var(--color-muted); font-size: var(--text-sm); }
 
-/* the city before and after */
-.aside { position: absolute; right: var(--gutter); bottom: clamp(48px, 10svh, 112px); font-family: var(--font-display); font-size: var(--text-title); color: var(--color-ink-2); max-width: 18ch; text-align: right; }
-.outro-copy { position: absolute; inset: calc(var(--bar-h) + clamp(24px, 8svh, 96px)) 0 auto 0; text-align: center; display: grid; gap: var(--space-xs); }
-.outro-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.9; letter-spacing: -0.035em; }
-.outro-line { color: var(--color-ink-2); font-size: var(--text-lead); }
-
-/* details: the cuts slide past sideways while the section is pinned */
-.details { height: 320svh; }
-.details-stick { background: var(--color-paper); display: grid; grid-template-rows: auto auto; align-content: center; gap: var(--space-xl); padding: calc(var(--bar-h) + var(--space-lg)) 0 var(--space-2xl); }
-.details-head { padding-inline: var(--gutter); font-size: var(--text-section); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.02; }
-.rail { display: flex; gap: var(--gap-columns); padding-inline: var(--gutter); will-change: transform; align-items: start; }
-.cut { margin: 0; flex: 0 0 min(62vw, 880px); display: grid; gap: var(--space-sm); }
-.cut img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); }
-.cut figcaption { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 44ch; }
-.cut figcaption b { font-weight: 500; color: var(--color-ink); margin-right: var(--space-xs); }
-
 /* buy */
 .buy { padding: var(--section-gap) var(--gutter); }
 .buy-inner { max-width: var(--container); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
@@ -112,16 +108,23 @@
 .toast { position: fixed; z-index: var(--z-toast); left: 50%; bottom: var(--space-xl); transform: translate(-50%, 16px); opacity: 0; margin: 0; padding: var(--space-sm) var(--space-lg); background: var(--color-ink); color: var(--color-accent-ink); border-radius: var(--radius-pill); font-size: var(--text-sm); pointer-events: none; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+
 @media (max-width: 48rem) {
   :root { --bar-h: 60px; }
   .bar-nav { display: none; }
-  .meter { display: none; }
-  .still { object-position: 66% 50%; }
-  .shade-left { background: linear-gradient(to top, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 40%, transparent) 55%, transparent 75%), linear-gradient(to bottom, var(--color-veil), transparent 22%); }
-  .chapter-static { top: auto; bottom: var(--space-xl); transform: none; }
+  .cue-meter, .cue-aside { display: none; }
+  .film-still { object-position: 66% 50%; }
+  .film-shade { background: linear-gradient(to top, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 40%, transparent) 55%, transparent 75%), linear-gradient(to bottom, var(--color-veil), transparent 22%); }
+  .cue-chapter, .js .cue-chapter, .js .cue-chapter.on { top: auto; bottom: var(--space-xl); left: var(--gutter); right: var(--gutter); }
+  .js .cue-chapter { transform: translateY(14px); }
+  .js .cue-chapter.on { transform: none; }
   .watchface { margin-top: var(--space-sm); padding-top: var(--space-sm); }
   .buy-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .cut { flex-basis: 82vw; }
   .cut img { aspect-ratio: 4 / 5; object-position: 62% 50%; }
-  .aside { display: none; }
 }
+
+/* Lenis: the page glides between wheel notches */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }

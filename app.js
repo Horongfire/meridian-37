@@ -1,56 +1,21 @@
-/* Meridian 37 — scroll is the camera. Each pinned chapter scrubs a WebP frame
-   sequence on a canvas and moves one number: the zoom, the stopwatch, the reserve. */
+/* Meridian 37 — the numbers that ride on the film: the live clock, the zoom,
+   the stopwatch with its tachymeter, the detail rail and the power reserve.
+   The film itself lives in film.js. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
+  const pad = (n) => String(n).padStart(2, '0');
 
-  /* ---------- frame sequences ---------- */
-  const scenes = $$('.scrub').map((el) => {
-    const pair = (v) => { const [a, b] = (v || '0.5').split(',').map(Number); return [a, b ?? a]; };
-    const cv = $('.seq', el);
-    return { el, cv, cx: cv.getContext('2d'), name: el.dataset.seq, n: Number(el.dataset.frames), imgs: [], narrow: pair(el.dataset.focus), wide: pair(el.dataset.focusWide || el.dataset.focus), last: -1, p: 0 };
+  /* ---------- chapter buttons travel through the film ---------- */
+  document.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go]');
+    if (!go || !window.film) return;
+    e.preventDefault();
+    window.film.jump(go.dataset.go, 0.08);
   });
-  const load = (src) => new Promise((res) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-  async function loadSeq(s) {
-    // first frame, then a coarse pass, then everything: scrubbing works early and sharpens as it loads
-    const order = [0];
-    for (let step = 16; step >= 1; step = step >> 1) for (let i = 0; i < s.n; i += step) if (!order.includes(i)) order.push(i);
-    for (let k = 0; k < order.length; k += 10) {
-      await Promise.all(order.slice(k, k + 10).map((i) => load(`assets/seq/${s.name}/${String(i + 1).padStart(3, '0')}.webp`).then((im) => { s.imgs[i] = im; })));
-      if (k === 0) { if (!s.imgs[0]) return; s.el.classList.add('ready'); size(s); draw(s, true); }
-    }
-  }
-  function nearest(s, i) {
-    for (let d = 0; d < s.n; d++) { if (s.imgs[i - d]) return s.imgs[i - d]; if (s.imgs[i + d]) return s.imgs[i + d]; }
-    return null;
-  }
-  function size(s) {
-    const r = s.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    s.W = r.width; s.H = r.height;
-    s.cv.width = Math.round(r.width * dpr); s.cv.height = Math.round(r.height * dpr);
-    s.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    s.last = -1;
-  }
-  function draw(s, force) {
-    const i = Math.round(s.p * (s.n - 1));
-    if (!force && i === s.last) return;
-    const im = nearest(s, i);
-    if (!im) return;
-    s.last = s.imgs[i] ? i : -1; // redraw again once the exact frame arrives
-    const iw = im.naturalWidth, ih = im.naturalHeight, k = Math.max(s.W / iw, s.H / ih);
-    const [f0, f1] = s.W / s.H > 1.15 ? s.wide : s.narrow; // wide screens push the watch right of the copy
-    const dw = iw * k, dh = ih * k, focus = lerp(f0, f1, s.p);
-    const x = clamp(s.W / 2 - focus * dw, s.W - dw, 0);
-    s.cx.drawImage(im, x, (s.H - dh) / 2, dw, dh);
-  }
 
-  // progress of a pinned section: 0 when it reaches the top, 1 when it is about to unpin
-  const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
-
-  /* ---------- per-chapter numbers ---------- */
-  const zoomEl = $('#zoom');
+  /* ---------- numbers tied to the film ---------- */
+  const zoomEl = $('#zoom'), rail = $('#rail');
   const hoursEl = $('#hours'), dayEl = $('#day'), barEl = $('#reserveBar');
   const DAYS = ['Friday', 'Saturday', 'Sunday', 'Monday'];
   function dayLabel(h) { // starts Friday 6 pm
@@ -58,31 +23,21 @@
     const ampm = hr === 0 ? '12 am' : hr < 12 ? `${hr} am` : hr === 12 ? '12 pm' : `${hr - 12} pm`;
     return `${DAYS[Math.min(d, 3)]}, ${ampm}`;
   }
-
-  let ticking = false;
-  function update() {
-    ticking = false;
-    for (const s of scenes) {
-      s.p = progress(s.el);
-      draw(s);
-      $$('[data-from]', s.el).forEach((c) => c.classList.toggle('on', s.p >= Number(c.dataset.from) && s.p < Number(c.dataset.to)));
-      if (s.name === 'hero') zoomEl.textContent = `${lerp(1, 4.2, s.p).toFixed(1)}×`;
-    }
-    const dp = progress($('#details')), rail = $('#rail');
-    rail.style.transform = `translateX(${-dp * Math.max(0, rail.scrollWidth - innerWidth)}px)`;
-    const r = progress($('#reserve'));
-    const elapsed = Math.round(r * 66); // Friday 6 pm to Monday noon: still running
-    hoursEl.textContent = 72 - elapsed;
-    dayEl.textContent = dayLabel(elapsed);
-    barEl.style.transform = `scaleX(${(72 - elapsed) / 72})`;
+  if (window.film) {
+    window.film.on((pos, s, t) => {
+      if (s.id === 'hero') zoomEl.textContent = `${lerp(1, 4.2, t).toFixed(1)}×`;
+      if (s.id === 'details') rail.style.transform = `translateX(${-Math.min(1, t / 0.86) * Math.max(0, rail.scrollWidth - innerWidth)}px)`;
+      if (s.id === 'night') {
+        const elapsed = Math.round(t * 66); // Friday 6 pm to Monday noon: still running
+        hoursEl.textContent = 72 - elapsed;
+        dayEl.textContent = dayLabel(elapsed);
+        barEl.style.transform = `scaleX(${(72 - elapsed) / 72})`;
+      }
+    });
   }
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { scenes.forEach(size); update(); scenes.forEach((s) => draw(s, true)); });
 
   /* ---------- the live clock ---------- */
   const clock = $('#clock');
-  const pad = (n) => String(n).padStart(2, '0');
   function tickClock() {
     const d = new Date();
     clock.innerHTML = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}<span class="clock-tenth">.${Math.floor(d.getMilliseconds() / 100)}</span>`;
@@ -134,9 +89,4 @@
     t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
     e.currentTarget.blur();
   });
-
-  /* ---------- boot ---------- */
-  scenes.forEach(size);
-  update();
-  (async () => { for (const s of scenes) await loadSeq(s); })();
 })();
