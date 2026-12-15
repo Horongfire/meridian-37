@@ -89,6 +89,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px}footer b{color:var(--ink)
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -116,6 +117,7 @@ const lin=h=>new T.Color(h).convertSRGBToLinear();
 const pmrem=new T.PMREMGenerator(renderer);const es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:'#1c1f22',side:T.BackSide})));
 [[0,9,2,16,1,10,4],[-10,1,5,1,12,8,6],[10,3,-3,1,10,10,3],[0,-7,8,14,1,4,1.5],[3,2,12,6,4,1,2.5]].forEach(([x,y,z,w,h,d,i])=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(i,i,i)}));b.position.set(x,y,z);es.add(b)});
 scene.environment=pmrem.fromScene(es,.02).texture;
+if(T.RGBELoader)new T.RGBELoader().setDataType(T.UnsignedByteType).load('assets/studio.hdr',t=>{scene.environment=pmrem.fromEquirectangular(t).texture;t.dispose()});
 const steel=new T.MeshStandardMaterial({color:lin('#c9cdd0'),metalness:1,roughness:.28});
 const polish=new T.MeshStandardMaterial({color:lin('#e2e5e7'),metalness:1,roughness:.08});
 const W=new T.Group();scene.add(W);const body=new T.Group();body.rotation.x=Math.PI/2;W.add(body);
