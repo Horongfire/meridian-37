@@ -150,6 +150,8 @@ const sh=new T.Shape();sh.moveTo(-.8,-.07);sh.lineTo(.8,-.07);sh.lineTo(.8,.07);
 /* real watch model (progressive: the coded watch stays until it loads) */
 let HANDS=null;const dialU={dial:{value:lin(DIALS[0].dial)},ink:{value:lin(DIALS[0].ink)}};const inkMats=[];let txtM=null;
 function txtTex(ink){const c=document.createElement('canvas');c.width=512;c.height=160;const g=c.getContext('2d');g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';g.font='800 92px Archivo,sans-serif';g.fillText('MERIDIAN',256,70);g.font='600 30px Archivo,sans-serif';g.globalAlpha=.75;g.fillText('CHRONOGRAPH',256,136);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t}
+let glbOk=false;body.visible=false;const fallback=()=>{if(!glbOk)body.visible=true};setTimeout(fallback,12000);
+if(!T.GLTFLoader)fallback();
 if(T.GLTFLoader){const L=new T.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
  L.load('assets/watch.glb',g=>{const o=g.scene;o.updateMatrixWorld(true);
   const H={};o.traverse(n=>{if(/^a1(_2|_3)?$/.test(n.name))H[n.name]=n;if(!n.isMesh)return;const m=n.material;const nm=m.name||'';
@@ -159,7 +161,7 @@ if(T.GLTFLoader){const L=new T.GLTFLoader();if(window.MeshoptDecoder)L.setMeshop
   const ax=new T.Vector3(0,0,1),pv=(n,tip)=>{const P=new T.Group();n.parent.add(P);P.position.copy(n.parent.worldToLocal(new T.Vector3(0,0,0)));const a=n.parent.worldToLocal(new T.Vector3(0,0,1)).sub(P.position).normalize();P.attach(n);return{P,a,a0:Math.atan2(tip[0],tip[1])}};
   if(H.a1&&H.a1_2&&H.a1_3)HANDS={s:pv(H.a1,[-2.18,-2.0]),h:pv(H.a1_2,[-1.14,.78]),m:pv(H.a1_3,[1.46,1.08])};
   txtM=new T.MeshBasicMaterial({map:txtTex(DIALS[cur].ink),transparent:true,depthWrite:false});const tp=new T.Mesh(new T.PlaneGeometry(2.1,.66),txtM);tp.position.set(0,1.62,.06);
-  const k=2.9/10.2;const w=new T.Group();w.add(o);w.add(tp);w.scale.setScalar(k);w.position.z=.1;W.add(w);body.visible=false;window.__dial(cur)},undefined,()=>{})}
+  const k=2.9/10.2;const w=new T.Group();w.add(o);w.add(tp);w.scale.setScalar(k);w.position.z=.1;W.add(w);glbOk=true;body.visible=false;window.__dial(cur)},undefined,fallback)}
 const key=new T.DirectionalLight('#fff',1.1);key.position.set(4,6,8);scene.add(key);scene.add(new T.AmbientLight('#fff',.15));
 const glowC=document.createElement('canvas');glowC.width=glowC.height=256;{const g=glowC.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(200,163,90,.55)');gr.addColorStop(1,'rgba(200,163,90,0)');g.fillStyle=gr;g.fillRect(0,0,256,256)}
 const glow=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glowC),transparent:true,depthWrite:false}));glow.scale.set(12,12,1);glow.position.z=-4;scene.add(glow);
