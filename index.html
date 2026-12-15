@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meridian 37 automatic watch</title>
+<title>Meridian 37 chronograph watch</title>
 <meta name="claude:search" content="Concept demo of a watch brand website for a fictional maker, Meridian. A 3D steel wristwatch with live moving hands turns as you scroll through its story, and you can switch between three dial colors before adding it to your bag. Luxury watch e-commerce, scroll-driven product page, Three.js website.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
@@ -45,9 +45,9 @@ main{position:relative;z-index:2}
 <canvas id="c" aria-hidden="true"></canvas>
 <header class="top"><div class="brand">MERIDIAN</div><nav><a href="#size">Case</a><a href="#crystal">Crystal</a><a href="#power">Movement</a><a href="#shop">Dials</a></nav><button class="bag" id="bagBtn">Bag · <span id="bagN">0</span></button></header>
 <main>
- <section class="sec hero"><div class="half"><div class="txt"><p class="k">Meridian 37 · Automatic</p><h1>Time,<br>kept<br>quietly.</h1><p>A steel everyday watch with nothing extra on the dial. The hands on this page are running in real time.</p><p class="demo">Concept demo · fictional watchmaker</p></div></div><span class="cue">Scroll to turn the watch</span></section>
- <section class="sec right" id="size"><div class="half"><div class="txt"><span class="big">37<small>mm</small></span><h2>Made to slip under a cuff.</h2><p>10.4 mm thin, with short curved lugs that sit flat on small and large wrists alike.</p></div></div></section>
- <section class="sec" id="crystal"><div class="half"><div class="txt"><span class="big">2×<small>sapphire</small></span><h2>Clear from both sides.</h2><p>A domed crystal on the front, an exhibition window on the back, both anti-reflective so the dial reads in any light.</p></div></div></section>
+ <section class="sec hero"><div class="half"><div class="txt"><p class="k">Meridian 37 · Chronograph</p><h1>Time,<br>to the<br>tenth.</h1><p>A steel chronograph with a tachymeter bezel. The hands on this page are running in real time.</p><p class="demo">Concept demo · fictional watchmaker</p></div></div><span class="cue">Scroll to turn the watch</span></section>
+ <section class="sec right" id="size"><div class="half"><div class="txt"><span class="big">42<small>mm</small></span><h2>Built for a wrist that moves.</h2><p>A brushed steel case on a solid link bracelet, with a screw-down crown and guarded pushers.</p></div></div></section>
+ <section class="sec" id="crystal"><div class="half"><div class="txt"><span class="big">1/10<small>sec</small></span><h2>Timing to the tenth.</h2><p>Start, stop and reset from the pushers. Three sub-dials count elapsed minutes, seconds and tenths, and the bezel reads speed.</p></div></div></section>
  <section class="sec right" id="power"><div class="half"><div class="txt"><span class="big">72<small>hours</small></span><h2>Off on Friday, on time on Monday.</h2><p>A three-day power reserve means a whole weekend in a drawer does not stop the watch.</p></div></div></section>
 </main>
 
@@ -82,23 +82,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px}footer b{color:var(--ink)
 <div class="solid">
  <section class="shop" id="shop"><div class="wrap shopg">
   <div class="dials dpick" id="pick"></div>
-  <div><p class="k">Meridian 37 · steel on leather</p><h2 id="dName">Graphite</h2><p style="color:var(--mut)" id="dDesc"></p><div class="price" id="price">$2,450</div><button class="add" id="add">Add to bag</button><p class="added" id="added" aria-live="polite"></p></div>
+  <div><p class="k">Meridian 37 · steel bracelet</p><h2 id="dName">Graphite</h2><p style="color:var(--mut)" id="dDesc"></p><div class="price" id="price">$2,450</div><button class="add" id="add">Add to bag</button><p class="added" id="added" aria-live="polite"></p></div>
  </div></section>
- <section class="specs"><div class="wrap"><h2>Specifications</h2><div class="sp"><div><b>37 × 10.4 mm</b><span>Case size</span></div><div><b>100 m</b><span>Water resistance</span></div><div><b>28,800 vph</b><span>Beat rate</span></div><div><b>72 h</b><span>Power reserve</span></div></div></div></section>
- <footer><div class="wrap"><span><b>MERIDIAN</b> is a fictional watchmaker · prices are sample data</span><span>Concept demo by <a href="https://perigee-one.vercel.app" style="color:inherit"><b>Perigee Studio</b></a> · <a href="https://perigee-one.vercel.app" style="color:inherit">more work</a> · theoperigee@gmail.com</span></div></footer>
+ <section class="specs"><div class="wrap"><h2>Specifications</h2><div class="sp"><div><b>42 × 13.2 mm</b><span>Case size</span></div><div><b>100 m</b><span>Water resistance</span></div><div><b>28,800 vph</b><span>Beat rate</span></div><div><b>72 h</b><span>Power reserve</span></div></div></div></section>
+ <footer><div class="wrap"><span><b>MERIDIAN</b> is a fictional watchmaker · prices are sample data</span><span>Concept demo by <a href="https://perigee-one.vercel.app" style="color:inherit"><b>Perigee Studio</b></a> · <a href="https://perigee-one.vercel.app" style="color:inherit">more work</a> · theoperigee@gmail.com</span></div><div class="wrap" style="opacity:.55;font-size:11px;margin-top:6px">Watch model: “Chronograph Watch” by tityus (Sketchfab), CC BY 4.0, modified</div></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width:820px), (pointer:coarse)').matches;
 const DIALS=[
- {name:'Graphite',dial:'#24282b',sub:'#33393c',ink:'#e9ece9',strap:'#2a1d16',bg:'#0f1112',price:2450,desc:'Matte charcoal with a fine sunray. The all-rounder.'},
+ {name:'Graphite',dial:'#24282b',sub:'#33393c',ink:'#e9ece9',strap:'#2a1d16',bg:'#0f1112',price:2450,desc:'Matte black with steel sub-dials. The all-rounder.'},
  {name:'Glacier',dial:'#bcd3dd',sub:'#a9c3ce',ink:'#1d2a31',strap:'#3b2a20',bg:'#0f1416',price:2550,desc:'Pale ice blue that shifts to silver in daylight.'},
- {name:'Forest',dial:'#1f3b2e',sub:'#294a3a',ink:'#e8efe6',strap:'#5a3a22',bg:'#0e1311',price:2550,desc:'Deep green lacquer on a tan leather strap.'}
+ {name:'Forest',dial:'#1f3b2e',sub:'#294a3a',ink:'#e8efe6',strap:'#5a3a22',bg:'#0e1311',price:2550,desc:'Deep green lacquer. The quiet one.'}
 ];
 let cur=0,bag=0;
 $('#pick').innerHTML=DIALS.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><div class="dial" style="background:radial-gradient(circle at 40% 35%,${d.sub},${d.dial})"></div><span>${d.name}</span></button>`).join('');
@@ -145,16 +147,29 @@ const strapM=new T.MeshStandardMaterial({color:lin(DIALS[0].strap),roughness:.7,
 const sh=new T.Shape();sh.moveTo(-.8,-.07);sh.lineTo(.8,-.07);sh.lineTo(.8,.07);sh.lineTo(-.8,.07);sh.lineTo(-.8,-.07);
 [-1,1].forEach(s=>{const pts=[];for(let i=0;i<=24;i++){const t=i/24,a=t*Math.PI*.62;pts.push(new T.Vector3(0,-.1-(1-Math.cos(a))*2.4,s*(2.1+Math.sin(a)*2.4)))}
  const g=new T.ExtrudeGeometry(sh,{steps:48,bevelEnabled:false,extrudePath:new T.CatmullRomCurve3(pts)});body.add(new T.Mesh(g,strapM))});
+/* real watch model (progressive: the coded watch stays until it loads) */
+let HANDS=null;const dialU={dial:{value:lin(DIALS[0].dial)},ink:{value:lin(DIALS[0].ink)}};const inkMats=[];let txtM=null;
+function txtTex(ink){const c=document.createElement('canvas');c.width=512;c.height=160;const g=c.getContext('2d');g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';g.font='800 92px Archivo,sans-serif';g.fillText('MERIDIAN',256,70);g.font='600 30px Archivo,sans-serif';g.globalAlpha=.75;g.fillText('CHRONOGRAPH',256,136);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t}
+if(T.GLTFLoader){const L=new T.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
+ L.load('assets/watch.glb',g=>{const o=g.scene;o.updateMatrixWorld(true);
+  const H={};o.traverse(n=>{if(/^a1(_2|_3)?$/.test(n.name))H[n.name]=n;if(!n.isMesh)return;const m=n.material;const nm=m.name||'';
+   if(/^METALL$|METALL_BUMP|diff/.test(nm)){m.color.setRGB(.62,.63,.65);m.metalness=1;m.roughness=/BUMP/.test(nm)?.16:.3;m.envMapIntensity=1.05}
+   if(/red_tek_zen|DAT_B_MARKS|DAT_ZEN_MARKS/.test(nm)){m.onBeforeCompile=sh=>{sh.uniforms.uDial=dialU.dial;sh.uniforms.uInk=dialU.ink;sh.fragmentShader='uniform vec3 uDial;uniform vec3 uInk;\n'+sh.fragmentShader.replace('#include <map_fragment>','#ifdef USE_MAP\n vec4 tx=texture2D(map,vUv);diffuseColor.rgb=mix(uDial,uInk,tx.r);\n#endif')};m.needsUpdate=true}
+   if(/FRONT_NUMBERS/.test(nm)){m.color.copy(dialU.ink.value);inkMats.push(m)}});
+  const ax=new T.Vector3(0,0,1),pv=(n,tip)=>{const P=new T.Group();n.parent.add(P);P.position.copy(n.parent.worldToLocal(new T.Vector3(0,0,0)));const a=n.parent.worldToLocal(new T.Vector3(0,0,1)).sub(P.position).normalize();P.attach(n);return{P,a,a0:Math.atan2(tip[0],tip[1])}};
+  if(H.a1&&H.a1_2&&H.a1_3)HANDS={s:pv(H.a1,[-2.18,-2.0]),h:pv(H.a1_2,[-1.14,.78]),m:pv(H.a1_3,[1.46,1.08])};
+  txtM=new T.MeshBasicMaterial({map:txtTex(DIALS[cur].ink),transparent:true,depthWrite:false});const tp=new T.Mesh(new T.PlaneGeometry(2.1,.66),txtM);tp.position.set(0,1.62,.06);
+  const k=2.9/10.2;const w=new T.Group();w.add(o);w.add(tp);w.scale.setScalar(k);w.position.z=.1;W.add(w);body.visible=false;window.__dial(cur)},undefined,()=>{})}
 const key=new T.DirectionalLight('#fff',1.1);key.position.set(4,6,8);scene.add(key);scene.add(new T.AmbientLight('#fff',.15));
 const glowC=document.createElement('canvas');glowC.width=glowC.height=256;{const g=glowC.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(200,163,90,.55)');gr.addColorStop(1,'rgba(200,163,90,0)');g.fillStyle=gr;g.fillRect(0,0,256,256)}
 const glow=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glowC),transparent:true,depthWrite:false}));glow.scale.set(12,12,1);glow.position.z=-4;scene.add(glow);
-window.__dial=i=>{drawDial(i);strapM.color.copy(lin(DIALS[i].strap))};
+window.__dial=i=>{drawDial(i);strapM.color.copy(lin(DIALS[i].strap));dialU.dial.value.copy(lin(DIALS[i].dial));dialU.ink.value.copy(lin(DIALS[i].ink));inkMats.forEach(m=>m.color.copy(dialU.ink.value));if(txtM){txtM.map.dispose();txtM.map=txtTex(DIALS[i].ink)}};
 const secs=[...document.querySelectorAll('main .sec')];let prog=0,sm=0;
 function onScroll(){const vh=innerHeight;let p=0;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<vh*.5)p=i+Math.min(1,(vh*.5-r.top)/r.height)});const shop=$('#shop').getBoundingClientRect();if(shop.top<vh*.7)p=4;prog=p}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-const POSE=[{ry:-.35,rx:.15,x:3.1,s:1},{ry:-1.15,rx:.05,x:-3.1,s:1.1},{ry:Math.PI-.5,rx:.1,x:3.1,s:1},{ry:-.2,rx:.35,x:-3.1,s:1.05},{ry:-.2,rx:.2,x:0,s:.9}];
+const POSE=[{ry:-.35,rx:.15,x:3.1,s:1},{ry:-1.15,rx:.05,x:-3.1,s:1.1},{ry:.55,rx:.25,x:3.1,s:1.15},{ry:-.2,rx:.35,x:-3.1,s:1.05},{ry:-.2,rx:.2,x:0,s:.9}];
 const cur3={ry:POSE[0].ry,rx:.15,x:2.6,s:1};
 function frame(){requestAnimationFrame(frame);if(document.hidden)return;sm+=(prog-sm)*.08;const p=reduce?prog:sm;
  const i=Math.min(3,Math.floor(p)),f=Math.min(1,p-i),A=POSE[i],B=POSE[Math.min(4,i+1)],e=f*f*(3-2*f);
@@ -162,7 +177,7 @@ function frame(){requestAnimationFrame(frame);if(document.hidden)return;sm+=(pro
  const ry=A.ry+(B.ry-A.ry)*e,rx=A.rx+(B.rx-A.rx)*e,x=narrow?0:A.x+(B.x-A.x)*e,s=A.s+(B.s-A.s)*e;
  W.rotation.set(rx+my*.15,ry+mx*.3,0);W.position.set(x,narrow?3.2:0,0);W.scale.setScalar(narrow?.82*s:s);glow.position.x=x;glow.position.y=W.position.y;
  const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
- hS.rotation.y=-sec/60*Math.PI*2;hM.rotation.y=-min/60*Math.PI*2;hH.rotation.y=-hr/12*Math.PI*2;
+ hS.rotation.y=-sec/60*Math.PI*2;hM.rotation.y=-min/60*Math.PI*2;hH.rotation.y=-hr/12*Math.PI*2;if(HANDS){const st=(h,t)=>h.P.quaternion.setFromAxisAngle(h.a,-(t-h.a0));st(HANDS.s,sec/60*Math.PI*2);st(HANDS.m,min/60*Math.PI*2);st(HANDS.h,hr/12*Math.PI*2)}
  camera.position.z=narrow?22:18;renderer.render(scene,camera)}
 frame();
 }
