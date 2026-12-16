@@ -49,9 +49,9 @@
         <h2 class="chapter-head">Built for a wrist that moves.</h2>
         <p class="chapter-line">A brushed steel case on a solid link bracelet, with a screw-down crown and guarded pushers.</p>
       </div>
-      <div class="cue cue-meter" data-seg="hero" aria-hidden="true">
+      <div class="cue cue-meter" data-seg="hero details dial hands movement caseback" aria-hidden="true">
         <span class="meter-value num" id="zoom">1.0×</span>
-        <span class="meter-label">Closer</span>
+        <span class="meter-label">Magnification</span>
       </div>
 
       <div class="cue cue-chapter cue-left" data-seg="chrono" data-from="0.04" data-to="1">
@@ -67,15 +67,12 @@
         </div>
       </div>
 
-      <div class="cue cue-details" data-seg="details" aria-labelledby="detailsHead">
-        <h2 class="details-head" id="detailsHead">The last quarter-inch.</h2>
-        <div class="rail" id="rail">
-          <figure class="cut"><img src="assets/caseback.webp" alt="The display caseback with the automatic movement and an engraved rotor" width="1344" height="756" loading="lazy"><figcaption><b>Movement</b> Automatic, seen through a sapphire caseback.</figcaption></figure>
-          <figure class="cut"><img src="assets/clasp.webp" alt="The solid link bracelet and its folding clasp on slate" width="1344" height="756" loading="lazy"><figcaption><b>Bracelet</b> Solid links, brushed with polished centres.</figcaption></figure>
-          <figure class="cut"><img src="assets/crown.webp" alt="The screw-down crown and two chronograph pushers on the wrist" width="1344" height="756" loading="lazy"><figcaption><b>Crown</b> Screw-down, between two guarded pushers.</figcaption></figure>
-          <figure class="cut"><img src="assets/dial.webp" alt="The slate dial with three sub-dials and blue hands" width="1344" height="756" loading="lazy"><figcaption><b>Dial</b> Slate, three sub-dials, blue hands.</figcaption></figure>
-        </div>
-      </div>
+      <!-- details: one unbroken macro zoom, crown to dial to movement and out the back -->
+      <h2 class="cue cue-chapter cue-left chapter-head" data-seg="details" data-from="0" data-to="0.5">The last quarter-inch.</h2>
+      <p class="cue cue-note" data-seg="details" data-from="0.6" data-to="1"><b>Crown</b> Screw-down, between two guarded pushers.</p>
+      <p class="cue cue-note" data-seg="dial" data-from="0.5" data-to="1"><b>Dial</b> Slate sunburst, three sub-dials, blue hands.</p>
+      <p class="cue cue-note" data-seg="movement" data-from="0.2" data-to="1"><b>Movement</b> Automatic, beating 28,800 times an hour.</p>
+      <p class="cue cue-note" data-seg="caseback" data-from="0.66" data-to="1"><b>Caseback</b> Sapphire, so the movement stays in view.</p>
 
       <div class="cue cue-chapter cue-left" data-seg="night" data-from="0.04" data-to="1">
         <h2 class="chapter-head">Off on Friday, on time on Monday.</h2>
@@ -96,12 +93,16 @@
 
   <script type="application/json" id="filmPlan">
   [
-    { "id": "dive", "seq": "dive", "n": 121, "len": 2.4, "focus": [0.62, 0.62] },
-    { "id": "hero", "seq": "hero", "n": 110, "len": 2.2, "focus": [0.64, 0.64], "wide": [0.5, 0.46] },
-    { "id": "chrono", "seq": "chrono", "n": 124, "len": 2.4, "focus": [0.63, 0.63], "wide": [0.44, 0.44] },
-    { "id": "details", "seq": "chrono", "n": 124, "hold": 123, "len": 2.2, "focus": [0.63, 0.63], "wide": [0.44, 0.44], "fade": 0.14 },
-    { "id": "night", "seq": "night", "n": 121, "len": 2.4, "focus": [0.66, 0.66], "wide": [0.5, 0.5] },
-    { "id": "pullback", "seq": "pullback", "n": 121, "len": 2.4, "focus": [0.66, 0.62] }
+    {"id": "dive", "seq": "dive", "n": 121, "len": 2.4, "focus": [0.62, 0.62], "tall": [0.385, 0.855]},
+    {"id": "hero", "seq": "hero", "n": 110, "len": 2.2, "focus": [0.64, 0.64], "wide": [0.5, 0.46], "tall": [0.4011, 0.8789]},
+    {"id": "chrono", "seq": "chrono", "n": 124, "len": 2.4, "focus": [0.63, 0.63], "wide": [0.44, 0.44], "tall": [0.3911, 0.8689]},
+    {"id": "details", "seq": "zoom-crown", "n": 121, "len": 1.6, "focus": [0.63, 0.68], "wide": [0.44, 0.52], "tall": [0.395, 0.915]},
+    {"id": "dial", "seq": "zoom-dial", "n": 121, "len": 1.6, "focus": [0.68, 0.62], "wide": [0.5, 0.5], "tall": [0.385, 0.915]},
+    {"id": "hands", "seq": "zoom-hands", "n": 36, "len": 0.7, "focus": [0.62, 0.58], "wide": [0.5, 0.5], "fade": 0.4, "tall": [0.345, 0.855]},
+    {"id": "movement", "seq": "zoom-movement", "n": 55, "len": 1.1, "focus": [0.5, 0.5], "wide": [0.5, 0.5], "tall": [0.265, 0.735]},
+    {"id": "caseback", "seq": "zoom-caseback", "n": 63, "len": 1.5, "focus": [0.5, 0.5], "wide": [0.5, 0.5], "fade": 0.1, "tall": [0.265, 0.735]},
+    {"id": "night", "seq": "night", "n": 121, "len": 2.4, "focus": [0.66, 0.66], "wide": [0.5, 0.5], "tall": [0.425, 0.895]},
+    {"id": "pullback", "seq": "pullback", "n": 121, "len": 2.4, "focus": [0.66, 0.62], "tall": [0.385, 0.895]}
   ]
   </script>
 

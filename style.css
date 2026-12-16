@@ -57,14 +57,9 @@
 .outro-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.9; letter-spacing: -0.035em; }
 .outro-line { color: var(--color-ink-2); font-size: var(--text-lead); }
 
-/* details: the cuts slide past sideways over the darkened crown */
-.cue-details { inset: 0; display: grid; align-content: center; gap: var(--space-xl); background: var(--color-veil); }
-.details-head { padding-inline: var(--gutter); font-size: var(--text-section); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.02; }
-.rail { display: flex; gap: var(--gap-columns); padding-inline: var(--gutter); will-change: transform; align-items: start; }
-.cut { margin: 0; flex: 0 0 min(56vw, 820px); display: grid; gap: var(--space-sm); }
-.cut img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); }
-.cut figcaption { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 44ch; }
-.cut figcaption b { font-weight: 500; color: var(--color-ink); margin-right: var(--space-xs); }
+/* details: notes ride along the macro zoom, bottom left */
+.cue-note { left: var(--gutter); bottom: clamp(48px, 12svh, 128px); max-width: 30ch; font-size: var(--text-title); line-height: 1.25; color: var(--color-ink-2); }
+.cue-note b { display: block; font-family: var(--font-display); font-weight: 500; font-size: var(--text-section); line-height: 1.02; letter-spacing: var(--tracking-display); color: var(--color-ink); margin-bottom: var(--space-xs); }
 
 /* buttons */
 .btn { appearance: none; border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; font-size: var(--text-md); padding: var(--space-sm) var(--space-lg); cursor: pointer; text-decoration: none; display: inline-block; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
@@ -120,8 +115,7 @@
   .js .cue-chapter.on { transform: none; }
   .watchface { margin-top: var(--space-sm); padding-top: var(--space-sm); }
   .buy-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .cut { flex-basis: 82vw; }
-  .cut img { aspect-ratio: 4 / 5; object-position: 62% 50%; }
+  .cue-note { bottom: var(--space-xl); right: var(--gutter); }
 }
 
 /* Lenis: the page glides between wheel notches */

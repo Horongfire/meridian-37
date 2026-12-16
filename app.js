@@ -1,5 +1,5 @@
 /* Meridian 37 — the numbers that ride on the film: the live clock, the zoom,
-   the stopwatch with its tachymeter, the detail rail and the power reserve.
+   the stopwatch with its tachymeter and the power reserve.
    The film itself lives in film.js. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -15,7 +15,9 @@
   });
 
   /* ---------- numbers tied to the film ---------- */
-  const zoomEl = $('#zoom'), rail = $('#rail');
+  const zoomEl = $('#zoom');
+  // the magnification readout follows the camera from the wrist into the movement and out
+  const ZOOM = { hero: [1, 4.2], details: [4.2, 9], dial: [9, 16], hands: [16, 24], movement: [24, 40], caseback: [40, 6] };
   const hoursEl = $('#hours'), dayEl = $('#day'), barEl = $('#reserveBar');
   const DAYS = ['Friday', 'Saturday', 'Sunday', 'Monday'];
   function dayLabel(h) { // starts Friday 6 pm
@@ -25,8 +27,8 @@
   }
   if (window.film) {
     window.film.on((pos, s, t) => {
-      if (s.id === 'hero') zoomEl.textContent = `${lerp(1, 4.2, t).toFixed(1)}×`;
-      if (s.id === 'details') rail.style.transform = `translateX(${-Math.min(1, t / 0.86) * Math.max(0, rail.scrollWidth - innerWidth)}px)`;
+      const zoom = ZOOM[s.id];
+      if (zoom) { const z = lerp(zoom[0], zoom[1], t); zoomEl.textContent = `${z < 10 ? z.toFixed(1) : Math.round(z)}×`; }
       if (s.id === 'night') {
         const elapsed = Math.round(t * 66); // Friday 6 pm to Monday noon: still running
         hoursEl.textContent = 72 - elapsed;
