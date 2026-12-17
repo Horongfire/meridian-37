@@ -21,6 +21,7 @@
     <button type="button" class="bar-link" data-go="chrono">Chronograph</button>
     <button type="button" class="bar-link" data-go="details">Details</button>
     <button type="button" class="bar-link" data-go="night">Power reserve</button>
+    <button type="button" class="bar-link" data-go="col-blue">Collection</button>
     <a class="bar-link" href="#buy">Buy</a>
   </nav>
   <span class="bag" aria-live="polite">Bag <span class="num" id="bagCount">0</span></span>
@@ -88,6 +89,36 @@
         <p class="outro-name">Meridian 37</p>
         <p class="outro-line">Still running.</p>
       </div>
+
+      <!-- the collection: four more watches, one short camera move each -->
+      <div class="cue cue-chapter cue-left cue-model" data-seg="col-blue" data-from="0.06" data-to="0.86">
+        <p class="model-count num">2 of 5</p>
+        <h2 class="chapter-head">Meridian 37 Blue</h2>
+        <p class="chapter-line">The same chronograph with a sunburst dial that turns from navy to sky as the light moves.</p>
+        <p class="model-price num">$2,450</p>
+        <button type="button" class="btn btn-quiet" data-model="blue">Choose Blue</button>
+      </div>
+      <div class="cue cue-chapter cue-left cue-model" data-seg="col-noir" data-from="0.1" data-to="0.88">
+        <p class="model-count num">3 of 5</p>
+        <h2 class="chapter-head">Meridian 37 Noir</h2>
+        <p class="chapter-line">Black-coated steel on a rubber strap. Orange hands read fastest in low light.</p>
+        <p class="model-price num">$2,690</p>
+        <button type="button" class="btn btn-quiet" data-model="noir">Choose Noir</button>
+      </div>
+      <div class="cue cue-chapter cue-left cue-model" data-seg="col-field" data-from="0.1" data-to="0.86">
+        <p class="model-count num">4 of 5</p>
+        <h2 class="chapter-head">Meridian Field 38</h2>
+        <p class="chapter-line">Three hands, a date and tan suede. Thinner, for every day.</p>
+        <p class="model-price num">$1,480</p>
+        <button type="button" class="btn btn-quiet" data-model="field">Choose Field</button>
+      </div>
+      <div class="cue cue-chapter cue-left cue-model" data-seg="col-diver" data-from="0.1" data-to="1">
+        <p class="model-count num">5 of 5</p>
+        <h2 class="chapter-head">Meridian Deep 300</h2>
+        <p class="chapter-line">A blue ceramic bezel that counts your dive, sealed to 300 metres.</p>
+        <p class="model-price num">$1,950</p>
+        <button type="button" class="btn btn-quiet" data-model="diver">Choose Deep</button>
+      </div>
     </div>
   </section>
 
@@ -103,23 +134,35 @@
     {"id": "movement", "seq": "zoom-movement", "n": 28, "len": 1.1, "focus": [0.5, 0.5], "wide": [0.5, 0.5], "tall": [0.265, 0.735]},
     {"id": "caseback", "seq": "zoom-caseback", "n": 32, "len": 1.5, "focus": [0.5, 0.5], "wide": [0.5, 0.5], "fade": 0.1, "tall": [0.265, 0.735]},
     {"id": "night", "seq": "night", "n": 61, "len": 2.4, "focus": [0.66, 0.66], "wide": [0.5, 0.5], "tall": [0.425, 0.895]},
-    {"id": "pullback", "seq": "pullback", "n": 61, "len": 2.4, "focus": [0.66, 0.62], "tall": [0.385, 0.895]}
+    {"id": "pullback", "seq": "pullback", "n": 61, "len": 2.4, "focus": [0.66, 0.62], "fade": 0.14, "tall": [0.385, 0.895]},
+    {"id": "col-blue", "seq": "col-chrono", "n": 72, "len": 2.0, "focus": [0.72, 0.7], "fade": 0.16, "tall": [0.465, 0.955]},
+    {"id": "col-noir", "seq": "col-noir", "n": 96, "len": 2.2, "focus": [0.74, 0.72], "fade": 0.16, "tall": [0.485, 0.975]},
+    {"id": "col-field", "seq": "col-field", "n": 45, "len": 1.5, "focus": [0.7, 0.7], "fade": 0.18, "tall": [0.465, 0.935]},
+    {"id": "col-diver", "seq": "col-diver", "n": 18, "len": 1.2, "focus": [0.72, 0.72], "tall": [0.485, 0.955]}
   ]
   </script>
 
   <section class="buy" id="buy" aria-labelledby="buyHead">
     <div class="buy-inner">
-      <figure class="buy-figure"><img src="assets/dial.webp" alt="Meridian 37 dial" width="1344" height="756" loading="lazy"></figure>
+      <figure class="buy-figure"><img id="buyImg" src="assets/dial.webp" alt="Meridian 37 dial" width="1344" height="756" loading="lazy"></figure>
       <div class="buy-copy">
         <h2 class="buy-head" id="buyHead">Meridian 37</h2>
-        <p class="buy-line">Steel bracelet, slate dial.</p>
-        <p class="buy-price num">$2,450</p>
+        <p class="buy-line" id="buyLine">Steel bracelet, slate dial.</p>
+        <fieldset class="models">
+          <legend class="models-label">Model</legend>
+          <label><input type="radio" name="model" value="slate" checked><span>37 Slate</span></label>
+          <label><input type="radio" name="model" value="blue"><span>37 Blue</span></label>
+          <label><input type="radio" name="model" value="noir"><span>37 Noir</span></label>
+          <label><input type="radio" name="model" value="field"><span>Field 38</span></label>
+          <label><input type="radio" name="model" value="diver"><span>Deep 300</span></label>
+        </fieldset>
+        <p class="buy-price num" id="buyPrice">$2,450</p>
         <button type="button" class="btn" id="add">Add to bag</button>
         <dl class="specs">
-          <div><dt>Case</dt><dd class="num">42 × 13.2 mm</dd></div>
-          <div><dt>Water resistance</dt><dd class="num">100 m</dd></div>
+          <div><dt>Case</dt><dd class="num" id="specCase">42 × 13.2 mm</dd></div>
+          <div><dt>Water resistance</dt><dd class="num" id="specWater">100 m</dd></div>
           <div><dt>Beat rate</dt><dd class="num">28,800 vph</dd></div>
-          <div><dt>Power reserve</dt><dd class="num">72 h</dd></div>
+          <div><dt>Power reserve</dt><dd class="num" id="specReserve">72 h</dd></div>
         </dl>
       </div>
     </div>

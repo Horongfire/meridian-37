@@ -77,6 +77,39 @@
     tachy.textContent = 'Start, then stop after one kilometre.';
   });
 
+  /* ---------- models: the picker in the buy panel, and "Choose" in the film ---------- */
+  const MODELS = {
+    slate: { name: 'Meridian 37', line: 'Steel bracelet, slate dial.', price: '$2,450', img: 'assets/dial.webp', alt: 'Meridian 37 dial', size: '42 × 13.2 mm', water: '100 m', reserve: '72 h' },
+    blue: { name: 'Meridian 37 Blue', line: 'Steel bracelet, blue sunburst dial.', price: '$2,450', img: 'assets/collection/chrono.webp', alt: 'Meridian 37 Blue on a stone plinth', size: '42 × 13.2 mm', water: '100 m', reserve: '72 h' },
+    noir: { name: 'Meridian 37 Noir', line: 'Black-coated steel, rubber strap, orange hands.', price: '$2,690', img: 'assets/collection/noir.webp', alt: 'Meridian 37 Noir on a stone plinth', size: '42 × 13.4 mm', water: '100 m', reserve: '72 h' },
+    field: { name: 'Meridian Field 38', line: 'Cream dial with a date, tan suede strap.', price: '$1,480', img: 'assets/collection/field.webp', alt: 'Meridian Field 38 on a stone plinth', size: '38 × 10.6 mm', water: '50 m', reserve: '64 h' },
+    diver: { name: 'Meridian Deep 300', line: 'Blue ceramic bezel, steel bracelet.', price: '$1,950', img: 'assets/collection/diver.webp', alt: 'Meridian Deep 300 on a stone plinth', size: '41 × 12.8 mm', water: '300 m', reserve: '72 h' },
+  };
+  let model = 'slate';
+  function setModel(key) {
+    const m = MODELS[key];
+    if (!m) return;
+    model = key;
+    $('#buyHead').textContent = m.name;
+    $('#buyLine').textContent = m.line;
+    $('#buyPrice').textContent = m.price;
+    $('#specCase').textContent = m.size;
+    $('#specWater').textContent = m.water;
+    $('#specReserve').textContent = m.reserve;
+    const img = $('#buyImg');
+    img.src = m.img; img.alt = m.alt;
+    const radio = $(`input[name="model"][value="${key}"]`);
+    if (radio) radio.checked = true;
+  }
+  document.querySelectorAll('input[name="model"]').forEach((r) => r.addEventListener('change', () => setModel(r.value)));
+  document.addEventListener('click', (e) => {
+    const pick = e.target.closest('[data-model]');
+    if (!pick) return;
+    setModel(pick.dataset.model);
+    const buy = $('#buy');
+    if (window.lenis) window.lenis.scrollTo(buy); else buy.scrollIntoView();
+  });
+
   /* ---------- bag ---------- */
   let bag = 0;
   try { bag = Number(localStorage.getItem('meridian-bag')) || 0; } catch (e) { bag = 0; }
@@ -87,7 +120,7 @@
     bag++; countEl.textContent = bag;
     try { localStorage.setItem('meridian-bag', String(bag)); } catch (err) { /* private mode */ }
     const t = $('#toast');
-    t.textContent = 'Meridian 37 added to your bag. This is a demo, nothing is charged.';
+    t.textContent = `${MODELS[model].name} added to your bag. This is a demo, nothing is charged.`;
     t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
     e.currentTarget.blur();
   });
