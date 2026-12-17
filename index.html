@@ -142,6 +142,16 @@
   ]
   </script>
 
+  <!-- the same wrist at dawn; rubbing the picture turns the lights off underneath -->
+  <section class="lume" id="lume" aria-labelledby="lumeHead">
+    <img class="lume-still" src="assets/wrist.webp" alt="Meridian 37 on a wrist at dawn, above the city" width="1344" height="756" loading="lazy">
+    <canvas class="lume-canvas" aria-hidden="true"></canvas>
+    <div class="lume-copy">
+      <h2 class="chapter-head" id="lumeHead">Dawn on top, dark underneath.</h2>
+      <p class="chapter-line">Move across the picture. Wherever you touch, the light drains out and the hands and markers glow.</p>
+    </div>
+  </section>
+
   <section class="buy" id="buy" aria-labelledby="buyHead">
     <div class="buy-inner">
       <figure class="buy-figure"><img id="buyImg" src="assets/dial.webp" alt="Meridian 37 dial" width="1344" height="756" loading="lazy"></figure>
@@ -179,5 +189,6 @@
 <script src="smooth.js" defer></script>
 <script src="film.js" defer></script>
 <script src="app.js" defer></script>
+<script src="lume.js" defer></script>
 </body>
 </html>
