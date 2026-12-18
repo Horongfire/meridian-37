@@ -93,6 +93,16 @@
 .lume::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--color-veil), transparent 45%), linear-gradient(to top, var(--color-veil), transparent 30%); }
 .lume-copy { position: absolute; z-index: 1; left: var(--gutter); bottom: clamp(48px, 10svh, 112px); max-width: 30rem; display: grid; gap: var(--space-sm); pointer-events: none; }
 
+/* under the dial: a round lens shows the X-ray cutaway, a little magnified, wherever the pointer is */
+.xray { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: var(--color-shade); isolation: isolate; touch-action: pan-y; cursor: crosshair; --lx: 66%; --ly: 50%; --lr: 0px; }
+.xray-still, .xray-cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+.xray-cut { clip-path: circle(var(--lr) at var(--lx) var(--ly)); transform: scale(1.12); transform-origin: var(--lx) var(--ly); }
+.xray-ring { position: absolute; z-index: 1; left: var(--lx); top: var(--ly); width: calc(var(--lr) * 2.24); height: calc(var(--lr) * 2.24); translate: -50% -50%; border-radius: 50%; border: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 70%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-shade) 50%, transparent), 0 0 48px color-mix(in oklab, var(--color-accent) 35%, transparent); pointer-events: none; }
+/* minute ticks round the lens, like a bezel */
+.xray-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(color-mix(in oklab, var(--color-ink) 75%, transparent) 0 0.6deg, transparent 0.6deg 6deg); mask: radial-gradient(farthest-side, transparent calc(100% - 9px), var(--color-shade) calc(100% - 8px)); }
+.xray::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--color-veil), transparent 45%), linear-gradient(to top, var(--color-veil), transparent 35%); }
+.xray-copy { position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(48px, 10svh, 112px); max-width: 30rem; display: grid; gap: var(--space-sm); pointer-events: none; }
+
 /* buy */
 .buy { padding: var(--section-gap) var(--gutter); }
 .buy-inner { max-width: var(--container); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
